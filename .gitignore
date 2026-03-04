@@ -1,0 +1,159 @@
+# ════════════════════════════════════════════════════════════
+# Secrets — NEVER commit
+# ════════════════════════════════════════════════════════════
+.env
+*.pem
+*.key
+
+# ════════════════════════════════════════════════════════════
+# Claude Code agent infrastructure (not part of the app)
+# ════════════════════════════════════════════════════════════
+.claude/
+CLAUDE.md
+.annotations/
+.playwright-mcp/
+.mcp.json
+.nexus-sync-state.json
+
+# ════════════════════════════════════════════════════════════
+# Node / Bun
+# ════════════════════════════════════════════════════════════
+node_modules/
+package-lock.json
+
+# ════════════════════════════════════════════════════════════
+# Build artifacts (rebuilt on deploy)
+# ════════════════════════════════════════════════════════════
+dist/
+src/admin/app/dist/
+src/admin/chat/dist/
+src/admin/app/main.js
+src/admin/chat/main.js
+
+# ════════════════════════════════════════════════════════════
+# IDE
+# ════════════════════════════════════════════════════════════
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# ════════════════════════════════════════════════════════════
+# Logs
+# ════════════════════════════════════════════════════════════
+*.log
+
+# ════════════════════════════════════════════════════════════
+# Database & RAG data (server-side state)
+# ════════════════════════════════════════════════════════════
+data/*.db
+data/*.db-shm
+data/*.db-wal
+src/db/sqlite/*.db
+src/db/sqlite/*.db-shm
+src/db/sqlite/*.db-wal
+data/rag_uploads/
+data/rag/
+
+# ════════════════════════════════════════════════════════════
+# Server-managed config (preserved across deploys)
+# ════════════════════════════════════════════════════════════
+data/users.json
+data/config/projects.json
+data/prompts/default.xml
+data/prompts/bi-assistant.xml
+data/snapshots/
+
+# ════════════════════════════════════════════════════════════
+# Binary / media files (too large for git)
+# ════════════════════════════════════════════════════════════
+*.mp4
+*.mp3
+*.wav
+*.pptx
+*.docx
+*.xlsx
+*.pdf
+*.zip
+data/media/
+
+# ════════════════════════════════════════════════════════════
+# Screenshots (local reference only)
+# ════════════════════════════════════════════════════════════
+screenshots/
+screenshots-*/
+src/tests/e2e/screenshots/
+docs/screenshots/
+
+# ════════════════════════════════════════════════════════════
+# Reference materials & docs (local only)
+# ════════════════════════════════════════════════════════════
+claude_files/
+test_docs/
+knowledge_base/
+docs/knowledge-base/
+docs/contracts/
+docs/rag/
+data/consulting-agreements/
+reports/
+memory/
+packages/
+
+# ════════════════════════════════════════════════════════════
+# Eval artifacts (keep test definitions, remove results/caches)
+# ════════════════════════════════════════════════════════════
+data/eval/embedding-cache.json
+data/eval_bi_*.json
+data/prompts/evolved/
+data/evals/promptfoo-results.json
+
+# ════════════════════════════════════════════════════════════
+# Test artifacts
+# ════════════════════════════════════════════════════════════
+test-results/
+src/tests/e2e/.auth-state.json
+src/tests/unit/access-model-test-*.db*
+
+# ════════════════════════════════════════════════════════════
+# Langfuse (track compose files only)
+# ════════════════════════════════════════════════════════════
+langfuse/*
+!langfuse/docker-compose*.yml
+
+# ════════════════════════════════════════════════════════════
+# Misc
+# ════════════════════════════════════════════════════════════
+.~*.docx
+snapshot.md
+miniapps/
+TASKS.md
+TODO.md
+next_step.md
+meeting_transcript_final.md
+
+# DingTalk archive (private messages)
+dingtalk-archive/
+
+# One-off generated files
+gen-report*.cjs
+*.csv
+
+# Legacy package managers (we use bun)
+pnpm-lock.yaml
+pnpm-workspace.yaml
+promptfooconfig.yaml
+playwright.config.ts
+
+# Database files
+chatbot.db
+
+# PRDs and annotations
+docs/PRDs/
+docs/.annotations/
+
+# Dachong OCR temporary files (raw page images, processing artifacts)
+data/dachong/.tmp/
+data/dachong/samples/
+data/dachong/parser-eval/*.png
+.env.prod
