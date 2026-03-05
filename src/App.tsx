@@ -1,7 +1,7 @@
-import TestUserCard from './components/Obj'
+import UserForm from './components/Sta'
 
 function App() {
-  return <TestUserCard />
+  return <UserForm />
 }
 
 export default App
